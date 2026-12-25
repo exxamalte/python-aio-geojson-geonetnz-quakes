@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+* Removed the `pytz` dependency. `datetime.UTC` is used instead.
 * Type hints: `_new_entry`, `_filter_entries` and `_extract_from_feed` are annotated, as in the parent library. mypy passes for the library.
 * Added mypy to the CI and pre-commit hooks.
 * Code quality: suppressed the `PLR0917` (too many positional arguments) warning on the `__init__` methods of `GeonetnzQuakesFeed` and `GeonetnzQuakesFeedManager`, whose signatures are kept for compatibility.

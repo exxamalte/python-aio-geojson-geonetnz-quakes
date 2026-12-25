@@ -1,13 +1,12 @@
 """GeoNet NZ Quakes feed."""
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 import logging
 
 from aio_geojson_client.exceptions import GeoJsonException
 from aio_geojson_client.feed import GeoJsonFeed
 from aiohttp import ClientSession
 from geojson import Feature, FeatureCollection
-import pytz
 
 from aio_geojson_geonetnz_quakes.consts import URL_TEMPLATE, VALID_MMI
 
@@ -88,7 +87,7 @@ class GeonetnzQuakesFeed(GeoJsonFeed):
 
     def _now(self) -> datetime:
         """Return now with timezone."""
-        return datetime.now(pytz.utc)
+        return datetime.now(UTC)
 
     def _extract_last_timestamp(
         self, feed_entries: list[GeonetnzQuakesFeedEntry]
