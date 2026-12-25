@@ -175,3 +175,22 @@ async def test_invalid_mmi():
     """Test with invalid parameter."""
     with pytest.raises(GeoJsonException):
         GeonetnzQuakesFeed(ANY, ANY, mmi=10)
+
+
+@pytest.mark.asyncio
+async def test_update_without_entry_times(mock_aiointercept):
+    """Test updating feed is ok when no entry has a time."""
+    home_coordinates = (-41.2, 174.7)
+    mock_aiointercept.get(
+        "https://api.geonet.org.nz/quake?MMI=5",
+        status=HTTPStatus.OK,
+        body=load_fixture("quakes-3.json"),
+    )
+
+    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+        feed = GeonetnzQuakesFeed(websession, home_coordinates, mmi=5)
+        status, entries = await feed.update()
+        assert status == UPDATE_OK
+        assert entries is not None
+        assert len(entries) == 2
+        assert feed.last_timestamp is None

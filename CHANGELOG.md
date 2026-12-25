@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+* Fixed the update failing with an `IndexError` when none of the entries has a time. The last timestamp is `None` in that case.
 * Removed the `pytz` dependency. `datetime.UTC` is used instead.
 * Type hints: `_new_entry`, `_filter_entries` and `_extract_from_feed` are annotated, as in the parent library. mypy passes for the library.
 * Added mypy to the CI and pre-commit hooks.
