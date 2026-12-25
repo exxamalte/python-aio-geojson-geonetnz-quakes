@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+* Code quality: suppressed the `PLR0917` (too many positional arguments) warning on the `__init__` methods of `GeonetnzQuakesFeed` and `GeonetnzQuakesFeedManager`, whose signatures are kept for compatibility.
+* Code quality: tests import `datetime` and `timedelta` directly from the `datetime` module (`ICN001`).
+* README example: uses `asyncio.run()` instead of the deprecated `asyncio.get_event_loop()`, and is formatted.
+
 ## 2026.6.0 (29/06/2026)
 * Fix typing of `filter_time` parameter.
 * Added Python 3.13 support.
