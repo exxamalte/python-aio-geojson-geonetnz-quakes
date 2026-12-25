@@ -97,7 +97,8 @@ class GeonetnzQuakesFeed(GeoJsonFeed):
             dates = sorted(
                 filter(None, [entry.time for entry in feed_entries]), reverse=True
             )
-            return dates[0]
+            if dates:
+                return dates[0]
         return None
 
     def _extract_from_feed(self, feed: Feature | FeatureCollection) -> dict | None:
