@@ -47,19 +47,27 @@ Status Codes
 import asyncio
 from aiohttp import ClientSession
 from aio_geojson_geonetnz_quakes import GeonetnzQuakesFeed
+
+
 async def main() -> None:
-    async with ClientSession() as websession:    
+    async with ClientSession() as websession:
         # Home Coordinates: Latitude: -41.2, Longitude: 174.7
         # MMI: 2
         # Filter radius: 200 km
         # Filter minimum magnitude: 2.5
-        feed = GeonetnzQuakesFeed(websession, (-41.2, 174.7), mmi=2,
-                                  filter_radius=200,
-                                  filter_minimum_magnitude=2.5)
+        feed = GeonetnzQuakesFeed(
+            websession,
+            (-41.2, 174.7),
+            mmi=2,
+            filter_radius=200,
+            filter_minimum_magnitude=2.5,
+        )
         status, entries = await feed.update()
         print(status)
         print(entries)
-asyncio.get_event_loop().run_until_complete(main())
+
+
+asyncio.run(main())
 ```
 
 ## Feed entry properties

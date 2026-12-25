@@ -13,7 +13,7 @@ from .feed import GeonetnzQuakesFeed
 class GeonetnzQuakesFeedManager(FeedManagerBase):
     """Feed Manager for GeoNet NZ Quakes feed."""
 
-    def __init__(
+    def __init__(  # noqa: PLR0917  # Positional parameters kept for compatibility.
         self,
         websession: ClientSession,
         generate_callback: Callable[[str], Awaitable[None]],

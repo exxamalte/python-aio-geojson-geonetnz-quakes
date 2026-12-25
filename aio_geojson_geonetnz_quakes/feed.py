@@ -19,7 +19,7 @@ _LOGGER = logging.getLogger(__name__)
 class GeonetnzQuakesFeed(GeoJsonFeed):
     """GeoNet NZ Quakes feed."""
 
-    def __init__(
+    def __init__(  # noqa: PLR0917  # Positional parameters kept for compatibility.
         self,
         websession: ClientSession,
         home_coordinates: tuple[float, float],
