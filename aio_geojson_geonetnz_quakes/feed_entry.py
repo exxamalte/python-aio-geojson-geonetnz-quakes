@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 import logging
 
 from aio_geojson_client.feed_entry import FeedEntry
 from geojson import Feature
-import pytz
 
 from .consts import (
     ATTR_DEPTH,
@@ -76,8 +75,8 @@ class GeonetnzQuakesFeedEntry(FeedEntry):
         time_str = self._search_in_properties(ATTR_TIME)
         if time_str:
             # 'Z' means UTC timezone.
-            time = pytz.utc.localize(
-                datetime.strptime(time_str, "%Y-%m-%dT%H:%M:%S.%fZ")
+            time = datetime.strptime(time_str, "%Y-%m-%dT%H:%M:%S.%fZ").replace(
+                tzinfo=UTC
             )
             _LOGGER.debug("Time parsed: %s", time)
             return time

@@ -1,7 +1,7 @@
 """Test for the GeoNet NZ Quakes GeoJSON feed."""
 
 import asyncio
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
 from unittest import mock
 from unittest.mock import ANY
@@ -10,7 +10,6 @@ from aio_geojson_client.consts import UPDATE_OK
 from aio_geojson_client.exceptions import GeoJsonException
 import aiohttp
 import pytest
-import pytz
 
 from aio_geojson_geonetnz_quakes.consts import ATTRIBUTION
 from aio_geojson_geonetnz_quakes.feed import GeonetnzQuakesFeed
@@ -53,7 +52,7 @@ async def test_update_ok(mock_aiointercept):
         assert feed_entry.mmi == 5
         assert feed_entry.locality == "Locality 1"
         assert feed_entry.quality == "best"
-        assert feed_entry.time == datetime(2019, 7, 24, 18, 0, 0, tzinfo=pytz.utc)
+        assert feed_entry.time == datetime(2019, 7, 24, 18, 0, 0, tzinfo=UTC)
 
         feed_entry = entries[1]
         assert feed_entry is not None
@@ -115,15 +114,15 @@ async def test_update_ok_with_time_filter(mock_aiointercept):
     )
 
     async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
-        fixed_now = datetime(2019, 7, 24, 19, 30, 0, tzinfo=pytz.utc)
+        fixed_now = datetime(2019, 7, 24, 19, 30, 0, tzinfo=UTC)
 
         feed = GeonetnzQuakesFeed(
             websession, home_coordinates, mmi=5, filter_time=timedelta(hours=1)
         )
         # Test if "now" is computed correctly, before patchinng it.
-        before_now_call = datetime.now(pytz.utc)
+        before_now_call = datetime.now(UTC)
         computed_now = feed._now()  # noqa: SLF001
-        after_now_call = datetime.now(pytz.utc)
+        after_now_call = datetime.now(UTC)
         assert before_now_call <= computed_now <= after_now_call
 
         with mock.patch(

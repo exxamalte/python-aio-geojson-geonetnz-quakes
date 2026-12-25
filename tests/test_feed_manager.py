@@ -1,12 +1,11 @@
 """Test for the GeoNet NZ Quakes GeoJSON feed manager."""
 
 import asyncio
-from datetime import datetime
+from datetime import UTC, datetime
 from http import HTTPStatus
 
 import aiohttp
 import pytest
-import pytz
 
 from aio_geojson_geonetnz_quakes.feed_manager import GeonetnzQuakesFeedManager
 from tests.utils import load_fixture
@@ -61,7 +60,7 @@ async def test_feed_manager(mock_aiointercept):
         assert entries is not None
         assert len(entries) == 3
         assert feed_manager.last_timestamp == datetime(
-            2019, 7, 24, 19, 0, 0, tzinfo=pytz.utc
+            2019, 7, 24, 19, 0, 0, tzinfo=UTC
         )
         assert len(generated_entity_external_ids) == 3
         assert len(updated_entity_external_ids) == 0
