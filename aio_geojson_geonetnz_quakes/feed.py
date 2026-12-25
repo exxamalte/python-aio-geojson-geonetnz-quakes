@@ -6,7 +6,7 @@ import logging
 from aio_geojson_client.exceptions import GeoJsonException
 from aio_geojson_client.feed import GeoJsonFeed
 from aiohttp import ClientSession
-from geojson import FeatureCollection
+from geojson import Feature, FeatureCollection
 import pytz
 
 from aio_geojson_geonetnz_quakes.consts import URL_TEMPLATE, VALID_MMI
@@ -44,11 +44,18 @@ class GeonetnzQuakesFeed(GeoJsonFeed):
         """Return string representation of this feed."""
         return f"<{self.__class__.__name__}(home={self._home_coordinates}, url={self._url}, radius={self._filter_radius}, magnitude={self._filter_minimum_magnitude}, time={self._filter_time})>"
 
-    def _new_entry(self, home_coordinates, feature, global_data):
+    def _new_entry(
+        self,
+        home_coordinates: tuple[float, float],
+        feature: Feature,
+        global_data: dict | None,
+    ) -> GeonetnzQuakesFeedEntry:
         """Generate a new entry."""
         return GeonetnzQuakesFeedEntry(home_coordinates, feature)
 
-    def _filter_entries(self, entries):
+    def _filter_entries(
+        self, entries: list[GeonetnzQuakesFeedEntry]
+    ) -> list[GeonetnzQuakesFeedEntry]:
         """Filter the provided entries."""
         filtered_entries = super()._filter_entries(entries)
         if self._filter_minimum_magnitude:
@@ -67,10 +74,12 @@ class GeonetnzQuakesFeed(GeoJsonFeed):
             # Return only entries that have a time value, and that value is
             # between now and now-time interval.
             now = self._now()
+            filter_time = self._filter_time
             filtered_entries = list(
                 filter(
                     lambda entry: (
-                        entry.time and (now - self._filter_time <= entry.time <= now)
+                        entry.time is not None
+                        and (now - filter_time <= entry.time <= now)
                     ),
                     filtered_entries,
                 )
@@ -92,6 +101,6 @@ class GeonetnzQuakesFeed(GeoJsonFeed):
             return dates[0]
         return None
 
-    def _extract_from_feed(self, feed: FeatureCollection) -> dict | None:
+    def _extract_from_feed(self, feed: Feature | FeatureCollection) -> dict | None:
         """Extract global metadata from feed."""
         return None

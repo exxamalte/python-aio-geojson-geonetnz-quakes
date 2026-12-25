@@ -1,6 +1,8 @@
 # Changes
 
 ## Unreleased
+* Type hints: `_new_entry`, `_filter_entries` and `_extract_from_feed` are annotated, as in the parent library. mypy passes for the library.
+* Added mypy to the CI and pre-commit hooks.
 * Code quality: suppressed the `PLR0917` (too many positional arguments) warning on the `__init__` methods of `GeonetnzQuakesFeed` and `GeonetnzQuakesFeedManager`, whose signatures are kept for compatibility.
 * Code quality: tests import `datetime` and `timedelta` directly from the `datetime` module (`ICN001`).
 * README example: uses `asyncio.run()` instead of the deprecated `asyncio.get_event_loop()`, and is formatted.
