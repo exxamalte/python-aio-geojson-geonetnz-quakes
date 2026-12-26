@@ -1,6 +1,5 @@
 """Test for the GeoNet NZ Quakes GeoJSON feed."""
 
-import asyncio
 from datetime import UTC, datetime, timedelta
 from http import HTTPStatus
 from unittest import mock
@@ -26,7 +25,7 @@ async def test_update_ok(mock_aiointercept):
         body=load_fixture("quakes-1.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzQuakesFeed(websession, home_coordinates, mmi=5)
         assert (
             repr(feed) == "<GeonetnzQuakesFeed(home=(-41.2, 174.7), "
@@ -75,7 +74,7 @@ async def test_update_ok_with_minimum_magnitude_filter(mock_aiointercept):
         body=load_fixture("quakes-1.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzQuakesFeed(
             websession, home_coordinates, mmi=5, filter_minimum_magnitude=5.5
         )
@@ -113,7 +112,7 @@ async def test_update_ok_with_time_filter(mock_aiointercept):
         body=load_fixture("quakes-1.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         fixed_now = datetime(2019, 7, 24, 19, 30, 0, tzinfo=UTC)
 
         feed = GeonetnzQuakesFeed(
@@ -156,7 +155,7 @@ async def test_empty_feed(mock_aiointercept):
         body=load_fixture("quakes-2.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzQuakesFeed(websession, home_coordinates, mmi=5)
         assert (
             repr(feed) == "<GeonetnzQuakesFeed(home=(-41.2, 174.7), "
@@ -187,7 +186,7 @@ async def test_update_without_entry_times(mock_aiointercept):
         body=load_fixture("quakes-3.json"),
     )
 
-    async with aiohttp.ClientSession(loop=asyncio.get_running_loop()) as websession:
+    async with aiohttp.ClientSession() as websession:
         feed = GeonetnzQuakesFeed(websession, home_coordinates, mmi=5)
         status, entries = await feed.update()
         assert status == UPDATE_OK
