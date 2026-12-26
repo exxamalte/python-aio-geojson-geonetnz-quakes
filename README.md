@@ -23,9 +23,11 @@ Status Codes
 * _OK_: Update went fine and data was retrieved. The library may still 
   return empty data, for example because no entries fulfilled the filter 
   criteria.
-* _OK_NO_DATA_: Update went fine but no data was retrieved, for example 
-  because the server indicated that there was not update since the last request.
-* _ERROR_: Something went wrong during the update
+* _OK_NO_DATA_: Update went fine but no data was retrieved, because the server 
+  responded with HTTP 304 (not modified) since the last request.
+* _ERROR_: Something went wrong during the update, for example the feed could 
+  not be requested, the server returned an error status, or the response is 
+  not a valid GeoJSON `Feature` or `FeatureCollection`.
 
 **Parameters**
 
@@ -87,6 +89,12 @@ Each feed entry is populated with the following properties:
 | locality         | Distance and direction to the nearest locality.                               | `locality`     |
 | mmi              | The calculated MMI shaking at the closest locality in the New Zealand region. | `mmi`          |
 | quality          | The quality of this information: best, good, caution, deleted.                | `quality`      |
+
+**Geometries**
+
+The quakes in the feed are point geometries. `coordinates` is the location of the
+quake, and `distance_to_home` is the distance from the home coordinates to that
+location. Entries without a geometry are removed by the filters.
 
 
 ## Feed Manager

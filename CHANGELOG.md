@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+* README updated: status codes (`OK_NO_DATA` for HTTP 304, `ERROR` for non-GeoJSON responses) and a geometry note.
 * Tests no longer use the deprecated `loop` argument of `ClientSession`. A coverage gate of 95% is enforced in `.coveragerc`.
 * Fixed the update failing with an `IndexError` when none of the entries has a time. The last timestamp is `None` in that case.
 * Removed the `pytz` dependency. `datetime.UTC` is used instead.
